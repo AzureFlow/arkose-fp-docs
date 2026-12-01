@@ -2805,7 +2805,7 @@ const keyboardEventTypes = {
               </h4>
               <p>
                 <span class="notice-label" data-kind="notice">Notice</span>
-                Added in 4.8.0.
+                Added in 4.8.0. Category <code>11</code> was added in 4.9.0.
               </p>
               <p>
                 Scans <code>window</code> for AI-agent / browser-automation
@@ -2869,6 +2869,11 @@ const keyboardEventTypes = {
                 <li><code>9</code>: <code>_sentryDebugIds</code></li>
                 <li>
                   <code>10</code>: <code>__buObs</code>, <code>__buN</code>
+                </li>
+                <li>
+                  <code>11</code>: <code>__browserUseClipboard*</code> (4.9.0+).
+                  Browser Use clipboard wildcard: any own property whose name
+                  starts with <code>__browserUseClipboard</code>.
                 </li>
               </ul>
               <code class="language-json" id="agent_globals"></code>
@@ -5539,6 +5544,7 @@ const keyboardEventTypes = {
         _sentryDebugIds: 9,
         __buObs: 10,
         __buN: 10,
+        "__browserUseClipboard*": 11,
       };
 
       function agent_globals() {
