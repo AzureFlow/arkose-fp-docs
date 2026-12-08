@@ -2220,6 +2220,48 @@
             <section class="doc-leaf">
               <h4
                 class="signal-heading toc-target"
+                id="h_enhanced_fp_e7b3c05"
+                data-toc-depth="3"
+                data-toc-label="enhanced_fp.e7b3c05"
+                data-toc-nickname="native_api_checks"
+              >
+                <code>enhanced_fp.e7b3c05</code>
+              </h4>
+              <p>
+                <span class="notice-label" data-kind="notice">Notice</span>
+                Added in 4.10.0.
+              </p>
+              <p>
+                Native API integrity string. Each probe scores
+                <code>2</code> when
+                <code>Function.prototype.toString</code> contains
+                <code>[native code]</code>, <code>1</code> when the value is a
+                function that fails that check (e.g. if it's hooked), and
+                <code>0</code> when it's missing or throws.
+              </p>
+              <ul>
+                <li><code>window.Promise</code></li>
+                <li><code>window.fetch</code></li>
+                <li><code>window.AbortController</code></li>
+                <li><code>window.URL</code></li>
+                <li><code>window.URLSearchParams</code></li>
+                <li><code>window.Element.prototype.closest</code></li>
+                <li><code>window.crypto.subtle.digest</code></li>
+                <li>
+                  <code>"noModule" in HTMLScriptElement.prototype</code>:
+                  <code>2</code> or <code>0</code> only
+                </li>
+              </ul>
+              <p>
+                A hooked <code>window.fetch</code> turns the string into
+                <code>"21222222"</code>. A stock Chrome returns
+                <code>"22222222"</code>.
+              </p>
+              <code class="language-json" id="native_api_checks"></code>
+            </section>
+            <section class="doc-leaf">
+              <h4
+                class="signal-heading toc-target"
                 id="h_enhanced_fp_c2d2015"
                 data-toc-depth="3"
                 data-toc-label="enhanced_fp.c2d2015"
@@ -2419,6 +2461,35 @@
                 class="language-json"
                 id="css_media_queries_extended"
               ></code>
+            </section>
+            <section class="doc-leaf">
+              <h4
+                class="signal-heading toc-target"
+                id="h_enhanced_fp_a4c19e6"
+                data-toc-depth="3"
+                data-toc-label="enhanced_fp.a4c19e6"
+                data-toc-nickname="builtin_ai_apis"
+              >
+                <code>enhanced_fp.a4c19e6</code>
+              </h4>
+              <p>
+                <span class="notice-label" data-kind="notice">Notice</span>
+                Added in 4.10.0.
+              </p>
+              <p>
+                Probes Chrome's built-in AI API classes on
+                <code>window</code>. For each of <code>LanguageModel</code>,
+                <code>Summarizer</code>, <code>Translator</code>,
+                <code>LanguageDetector</code>, <code>Writer</code>,
+                <code>Rewriter</code> and <code>Proofreader</code>, in that
+                order,
+                <code>Object.getOwnPropertyDescriptor(window, name)</code>
+                appends <code>"0"</code> when the property is absent or is an
+                enumerable value property, otherwise <code>"1"</code>. The seven
+                characters are joined. A stock browser returns
+                <code>"0000000"</code>. A throw returns <code>null</code>.
+              </p>
+              <code class="language-json" id="builtin_ai_apis"></code>
             </section>
             <section class="doc-leaf">
               <h4
@@ -2806,6 +2877,8 @@ const keyboardEventTypes = {
               <p>
                 <span class="notice-label" data-kind="notice">Notice</span>
                 Added in 4.8.0. Category <code>11</code> was added in 4.9.0.
+                Categories <code>12</code> and <code>13</code> were added in
+                4.10.0.
               </p>
               <p>
                 Scans <code>window</code> for AI-agent / browser-automation
@@ -2875,8 +2948,139 @@ const keyboardEventTypes = {
                   Browser Use clipboard wildcard: any own property whose name
                   starts with <code>__browserUseClipboard</code>.
                 </li>
+                <li>
+                  <code>12</code>: <code>__kernelEvent</code>,
+                  <code>__kernelEventInjected</code> (4.10.0+).
+                </li>
+                <li>
+                  <code>13</code>: <code>__tfCollectNow</code>,
+                  <code>__tfFindElement</code> (4.10.0+).
+                </li>
               </ul>
               <code class="language-json" id="agent_globals"></code>
+            </section>
+            <section class="doc-leaf">
+              <h4
+                class="signal-heading toc-target"
+                id="h_enhanced_fp_b8e5d27"
+                data-toc-depth="3"
+                data-toc-label="enhanced_fp.b8e5d27"
+                data-toc-nickname="agent_dom_markers"
+              >
+                <code>enhanced_fp.b8e5d27</code>
+              </h4>
+              <p>
+                <span class="notice-label" data-kind="notice">Notice</span>
+                Added in 4.10.0.
+              </p>
+              <p>
+                DOM counterpart of
+                <a href="#h_enhanced_fp_d3f7a91"
+                  ><code>enhanced_fp.d3f7a91</code></a
+                >. Scans the page for AI-agent / browser-automation markers and
+                returns a comma-joined, sorted list of matched category indices
+                (<code>""</code> when none match, <code>null</code> when the
+                scanner throws).
+              </p>
+              <p>
+                Attribute names are gathered from <code>&lt;html&gt;</code>,
+                <code>&lt;body&gt;</code> and the first
+                <code>25</code> non-hidden elements of each of
+                <code>input</code>, <code>button</code>, <code>select</code> and
+                <code>textarea</code>. Patterns ending in <code>*</code> are
+                prefix matches. "Direct child" checks only look one level deep.
+              </p>
+              <ul>
+                <li>
+                  <code>0</code>: <code>data-oai-browser-agent-cursor-*</code>
+                </li>
+                <li>
+                  <code>1</code>: <code>data-manus_click_id</code>, or element
+                  id <code>manus-action-mask-host</code>
+                </li>
+                <li>
+                  <code>2</code>: attribute names matching
+                  <code>/^tf[0-9]+_(id|visible)$/</code>, or element id
+                  <code>__tf_cursor</code>
+                </li>
+                <li>
+                  <code>3</code>: <code>data-rtrvr-*</code>,
+                  <code>rtrvr-label</code>
+                </li>
+                <li>
+                  <code>4</code>: <code>data-agent-id</code>,
+                  <code>data-hark-secret</code>
+                </li>
+                <li>
+                  <code>5</code>: <code>data-gb-gen</code>,
+                  <code>data-gb-ref</code>
+                </li>
+                <li>
+                  <code>6</code>: a direct child of <code>&lt;body&gt;</code> or
+                  <code>&lt;html&gt;</code> that is an attribute-less, childless
+                  <code>&lt;div&gt;</code> with computed
+                  <code>display: contents</code>, whose computed styles match a
+                  fixed reset baseline, and where at least one of those
+                  properties (or <code>color</code>, <code>font-family</code>,
+                  <code>font-size</code>) differs from the parent
+                </li>
+                <li>
+                  <code>7</code>: a direct child of <code>&lt;html&gt;</code> or
+                  of an open <code>&lt;dialog&gt;</code> whose tag name matches
+                  <code>/^[a-z]{5}-[a-z]{6}$/</code>, is not a registered custom
+                  element and has inline
+                  <code>z-index: 2147483647 !important</code>
+                </li>
+                <li>
+                  <code>8</code>: <code>data-sky-id</code>, or element id
+                  <code>__skyvern_mouse_follower</code>
+                </li>
+                <li><code>9</code>: <code>data-trae-ref</code></li>
+                <li><code>10</code>: element id <code>__cursor__</code></li>
+                <li>
+                  <code>11</code>: a loaded <code>document.fonts</code> entry
+                  whose family (quotes stripped) matches
+                  <code>/^[a-z]{5}-[a-z]{6}$/</code> with weight
+                  <code>"400 600"</code> and style <code>normal</code>
+                </li>
+                <li>
+                  <code>12</code>: element id
+                  <code>codex-agent-overlay-root</code>
+                </li>
+                <li>
+                  <code>13</code>: element id
+                  <code>gs-overlay-cursor-style</code>, or a direct child
+                  <code>&lt;div&gt;</code> of <code>&lt;body&gt;</code> with
+                  class
+                  <code>gs-browser-overlay</code>
+                </li>
+                <li>
+                  <code>14</code>: a direct child of
+                  <code>&lt;html&gt;</code> carrying
+                  <code>data-browser-use-interaction-highlight</code>
+                </li>
+                <li>
+                  <code>15</code>: <code>rtrvr-mw-*</code>,
+                  <code>rtrvr-gl-*</code>, <code>rtrvr-ls</code>,
+                  <code>rtrvr-ro</code>
+                </li>
+                <li>
+                  <code>16</code>: element id <code>genspark-float-bar</code>
+                </li>
+              </ul>
+              <p>
+                Reset baseline for category <code>6</code>:
+                <code>cursor: auto</code>, <code>font-style: normal</code>,
+                <code>font-weight: 400</code>,
+                <code>letter-spacing: normal</code>,
+                <code>line-height: normal</code>,
+                <code>text-align: start</code>, <code>text-indent: 0px</code>,
+                <code>text-transform: none</code>,
+                <code>visibility: visible</code>,
+                <code>white-space: normal</code>,
+                <code>word-spacing: 0px</code> (deob lines 1272-1282).
+              </p>
+              <code class="language-json" id="agent_dom_markers"></code>
             </section>
             <section class="doc-leaf">
               <h4
@@ -3557,6 +3761,9 @@ const keyboardEventTypes = {
           "a9e2b4c",
           "agent_globals",
           "d3f7a91",
+          "e7b3c05",
+          "a4c19e6",
+          "b8e5d27",
           "9f41a2c",
           "5c273b3",
           "ce4046e",
@@ -3608,6 +3815,9 @@ const keyboardEventTypes = {
           browser_detection_sigma: "ce4046e",
           agent_extensions: "a9e2b4c",
           agent_globals: "d3f7a91",
+          agent_dom_markers: "b8e5d27",
+          native_api_checks: "e7b3c05",
+          builtin_ai_apis: "a4c19e6",
           rtc_peer_connection: "5dd48ca0",
           web3Check: "43f2d94",
           applePay: "4f59ca8",
@@ -4112,12 +4322,14 @@ const keyboardEventTypes = {
             // [6a62b2a558]
             // [is_keyless]
             runTest(wait_for_settings),
+            runTest(native_api_checks), // e7b3c05
             runTest(sensors), // c2d2015
             runTest(web3Check), // 43f2d94
             runTest(bluetooth), // 20c15922
             runTest(applePay), // 4f59ca8
             runTest(hdr_formats_supported), // 3ea7194
             runTest(css_media_queries_extended),
+            runTest(builtin_ai_apis), // a4c19e6
             runTest(speech_default, (rows) => {
               const hash = rows.find(
                 (r) => r.key === "speech_voices_hash",
@@ -4157,6 +4369,7 @@ const keyboardEventTypes = {
             // [867e25e5d4]
             // [d4a306884c]
             runTest(agent_globals), // d3f7a91
+            runTest(agent_dom_markers), // b8e5d27
             runTest(navigation_entries),
             runTest(heap_size_limit),
             runTest(build_id),
@@ -5545,6 +5758,10 @@ const keyboardEventTypes = {
         __buObs: 10,
         __buN: 10,
         "__browserUseClipboard*": 11,
+        __kernelEvent: 12,
+        __kernelEventInjected: 12,
+        __tfCollectNow: 13,
+        __tfFindElement: 13,
       };
 
       function agent_globals() {
@@ -5585,6 +5802,351 @@ const keyboardEventTypes = {
             .join(",");
         } catch {
           return null;
+        }
+      }
+
+      // e7b3c05 (4.10.0+) - computed once at api.js load
+      const NATIVE_API_GETTERS = [
+        () => window.Promise,
+        () => window.fetch,
+        () => window.AbortController,
+        () => window.URL,
+        () => window.URLSearchParams,
+        () => window.Element.prototype.closest,
+        () => window.crypto.subtle.digest,
+      ];
+
+      function gradeNativeApi(getter) {
+        const value = getter();
+
+        return typeof value !== "function"
+          ? 0
+          : /\[native code\]/.test(Function.prototype.toString.call(value))
+            ? 2
+            : 1;
+      }
+
+      function native_api_checks() {
+        const probes = [
+          ...NATIVE_API_GETTERS.map((getter) => () => gradeNativeApi(getter)),
+          () => ("noModule" in window.HTMLScriptElement.prototype ? 2 : 0),
+        ];
+        const value = probes
+          .map((probe) => {
+            try {
+              return probe();
+            } catch {
+              return 0;
+            }
+          })
+          .join("");
+
+        return { key: "e7b3c05", value };
+      }
+
+      // a4c19e6 (4.10.0+)
+      const BUILTIN_AI_API_NAMES = [
+        "LanguageModel",
+        "Summarizer",
+        "Translator",
+        "LanguageDetector",
+        "Writer",
+        "Rewriter",
+        "Proofreader",
+      ];
+
+      function builtin_ai_apis() {
+        try {
+          const value = BUILTIN_AI_API_NAMES.map((name) => {
+            const descriptor = Object.getOwnPropertyDescriptor(window, name);
+
+            return !descriptor ||
+              ("value" in descriptor && descriptor.enumerable)
+              ? "0"
+              : "1";
+          }).join("");
+
+          return { key: "a4c19e6", value };
+        } catch {
+          return { key: "a4c19e6", value: null };
+        }
+      }
+
+      // b8e5d27 (4.10.0+) - applied right after d3f7a91, before BDA encrypt
+      const AGENT_DOM_ATTRIBUTE_CATEGORIES = {
+        "data-oai-browser-agent-cursor-*": 0,
+        "data-manus_click_id": 1,
+        "data-rtrvr-*": 3,
+        "rtrvr-label": 3,
+        "rtrvr-mw-*": 15,
+        "rtrvr-gl-*": 15,
+        "rtrvr-ls": 15,
+        "rtrvr-ro": 15,
+        "data-agent-id": 4,
+        "data-hark-secret": 4,
+        "data-gb-gen": 5,
+        "data-gb-ref": 5,
+        "data-sky-id": 8,
+        "data-trae-ref": 9,
+      };
+
+      const AGENT_DOM_ATTRIBUTE_PATTERNS = [[/^tf[0-9]+_(id|visible)$/, 2]];
+
+      const AGENT_DOM_TAG_NAMES = ["input", "button", "select", "textarea"];
+
+      const AGENT_DOM_ELEMENT_ID_CATEGORIES = {
+        "manus-action-mask-host": 1,
+        __tf_cursor: 2,
+        __skyvern_mouse_follower: 8,
+        __cursor__: 10,
+        "codex-agent-overlay-root": 12,
+        "gs-overlay-cursor-style": 13,
+        "genspark-float-bar": 16,
+      };
+
+      const AGENT_DOM_RESET_STYLE_BASELINE = {
+        cursor: "auto",
+        "font-style": "normal",
+        "font-weight": "400",
+        "letter-spacing": "normal",
+        "line-height": "normal",
+        "text-align": "start",
+        "text-indent": "0px",
+        "text-transform": "none",
+        visibility: "visible",
+        "white-space": "normal",
+        "word-spacing": "0px",
+      };
+
+      const AGENT_DOM_DIFFERENT_STYLE_NAMES = [
+        "color",
+        "font-family",
+        "font-size",
+      ];
+
+      const AGENT_DOM_OVERLAY_TAG_NAME = /^[a-z]{5}-[a-z]{6}$/;
+
+      function anyDirectChild(roots, predicate) {
+        for (const root of roots) {
+          const children = root ? root.children : null;
+
+          for (let index = 0; children && index < children.length; index += 1) {
+            if (predicate(children[index])) {
+              return true;
+            }
+          }
+        }
+
+        return false;
+      }
+
+      function hasAgentOverlayElement() {
+        const roots = [document.documentElement];
+
+        for (const dialog of document.getElementsByTagName("dialog")) {
+          if (dialog.hasAttribute("open")) {
+            roots.push(dialog);
+          }
+        }
+
+        return anyDirectChild(roots, (child) => {
+          const localName = String(child.localName || "");
+
+          if (!AGENT_DOM_OVERLAY_TAG_NAME.test(localName)) {
+            return false;
+          }
+
+          const registry = window.customElements;
+
+          return !(
+            (registry && registry.get(localName)) ||
+            !child.style ||
+            child.style.getPropertyValue("z-index") !== "2147483647" ||
+            child.style.getPropertyPriority("z-index") !== "important"
+          );
+        });
+      }
+
+      function isAgentResetWrapper(element) {
+        const parent = element.parentElement;
+
+        if (
+          element.localName !== "div" ||
+          element.attributes.length !== 0 ||
+          element.firstChild ||
+          element.shadowRoot ||
+          !parent ||
+          typeof window.getComputedStyle !== "function"
+        ) {
+          return false;
+        }
+
+        const style = window.getComputedStyle(element);
+
+        if (style.getPropertyValue("display") !== "contents") {
+          return false;
+        }
+
+        const baselineNames = Object.keys(AGENT_DOM_RESET_STYLE_BASELINE);
+
+        for (const name of baselineNames) {
+          if (
+            style.getPropertyValue(name) !==
+            AGENT_DOM_RESET_STYLE_BASELINE[name]
+          ) {
+            return false;
+          }
+        }
+
+        const parentStyle = window.getComputedStyle(parent);
+
+        return baselineNames
+          .concat(AGENT_DOM_DIFFERENT_STYLE_NAMES)
+          .some(
+            (name) =>
+              style.getPropertyValue(name) !==
+              parentStyle.getPropertyValue(name),
+          );
+      }
+
+      function hasAgentFont() {
+        const fonts = document.fonts;
+
+        if (!fonts || typeof fonts.values !== "function") {
+          return false;
+        }
+
+        for (const font of fonts.values()) {
+          const family = String(font.family).replace(/"/g, "");
+
+          if (
+            AGENT_DOM_OVERLAY_TAG_NAME.test(family) &&
+            font.weight === "400 600" &&
+            font.style === "normal" &&
+            font.status === "loaded"
+          ) {
+            return true;
+          }
+        }
+
+        return false;
+      }
+
+      function agent_dom_markers() {
+        try {
+          const matched = {};
+          const attributeNames = [];
+          const collectAttributeNames = (element) => {
+            if (!element || !element.attributes) {
+              return;
+            }
+
+            for (const attribute of element.attributes) {
+              attributeNames.push(attribute.name);
+            }
+          };
+
+          collectAttributeNames(document.documentElement);
+          collectAttributeNames(document.body);
+          for (const tagName of AGENT_DOM_TAG_NAMES) {
+            let collected = 0;
+
+            for (const element of Array.from(
+              document.getElementsByTagName(tagName),
+            )) {
+              if (collected >= 25) {
+                break;
+              }
+
+              if (element.type === "hidden") {
+                continue;
+              }
+
+              collectAttributeNames(element);
+              collected += 1;
+            }
+          }
+
+          for (const [pattern, category] of Object.entries(
+            AGENT_DOM_ATTRIBUTE_CATEGORIES,
+          )) {
+            if (matched[category]) {
+              continue;
+            }
+
+            const isPrefix = pattern.charAt(pattern.length - 1) === "*";
+            const needle = pattern.slice(0, -1);
+
+            if (
+              attributeNames.some((name) =>
+                isPrefix ? name.indexOf(needle) === 0 : name === pattern,
+              )
+            ) {
+              matched[category] = true;
+            }
+          }
+
+          for (const [pattern, category] of AGENT_DOM_ATTRIBUTE_PATTERNS) {
+            if (
+              !matched[category] &&
+              attributeNames.some((name) => pattern.test(name))
+            ) {
+              matched[category] = true;
+            }
+          }
+
+          for (const [id, category] of Object.entries(
+            AGENT_DOM_ELEMENT_ID_CATEGORIES,
+          )) {
+            if (!matched[category] && document.getElementById(id) !== null) {
+              matched[category] = true;
+            }
+          }
+
+          if (
+            anyDirectChild(
+              [document.body, document.documentElement],
+              isAgentResetWrapper,
+            )
+          ) {
+            matched[6] = true;
+          }
+
+          if (
+            anyDirectChild([document.documentElement], (child) =>
+              child.hasAttribute("data-browser-use-interaction-highlight"),
+            )
+          ) {
+            matched[14] = true;
+          }
+
+          if (
+            anyDirectChild(
+              [document.body],
+              (child) =>
+                child.localName === "div" &&
+                child.classList.contains("gs-browser-overlay"),
+            )
+          ) {
+            matched[13] = true;
+          }
+
+          if (hasAgentOverlayElement()) {
+            matched[7] = true;
+          }
+
+          if (hasAgentFont()) {
+            matched[11] = true;
+          }
+
+          const value = Object.keys(matched)
+            .map(Number)
+            .sort((a, b) => a - b)
+            .join(",");
+
+          return { key: "b8e5d27", value };
+        } catch {
+          return { key: "b8e5d27", value: null };
         }
       }
 
